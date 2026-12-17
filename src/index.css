@@ -1,0 +1,129 @@
+@import "tailwindcss";
+@import "@fontsource/newsreader/500.css";
+@import "@fontsource/newsreader/600.css";
+@import "@fontsource/newsreader/700.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+
+:root {
+  --bg-canvas: #f8f6f1;
+  --bg-surface: #ffffff;
+  --bg-recessed: #efece4;
+  --bg-hover: #f2efe7;
+  --ink-primary: #161b26;
+  --ink-secondary: #4b5565;
+  --ink-muted: #5c6678;
+  --border-subtle: #ddd8cc;
+  --border-strong: #bfb8a8;
+
+  --brand-iterative: #1d4ed8;
+  --brand-iterative-soft: #eff6ff;
+  --brand-recursive: #c2410c;
+  --brand-recursive-soft: #fff7ed;
+  --accent-teal: #0f766e;
+  --accent-teal-soft: #f0fdfa;
+
+  --status-danger: #991b1b;
+  --status-danger-bg: #fee2e2;
+  --status-warn: #92400e;
+  --status-warn-bg: #fef3c7;
+  --status-ok: #065f46;
+  --status-ok-bg: #d1fae5;
+
+  --font-display: "Newsreader", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #0f141d;
+  --bg-surface: #171f2c;
+  --bg-recessed: #121823;
+  --bg-hover: #1e2838;
+  --ink-primary: #f1f3f7;
+  --ink-secondary: #b6c0d0;
+  --ink-muted: #9aa6b8;
+  --border-subtle: #2a3446;
+  --border-strong: #3d4b63;
+
+  --brand-iterative: #60a5fa;
+  --brand-iterative-soft: #172554;
+  --brand-recursive: #fb923c;
+  --brand-recursive-soft: #431407;
+  --accent-teal: #2dd4bf;
+  --accent-teal-soft: #042f2e;
+
+  --status-danger: #fecaca;
+  --status-danger-bg: #7f1d1d;
+  --status-warn: #fde68a;
+  --status-warn-bg: #78350f;
+  --status-ok: #a7f3d0;
+  --status-ok-bg: #064e3b;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-teal);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
